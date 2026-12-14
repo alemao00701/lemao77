@@ -1,0 +1,13 @@
+{
+  "name": "portal-parceiros-friboi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal de credenciamento B2B e painel administrativo",
+  "main": "api/server.js",
+  "scripts": {
+    "start": "node api/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0F294A" />
+    <title>Friboi · Acesso Administrativo</title>
+    <link rel="icon" href="images/faviconV2.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/br-DnDy2xDf.css" />
+    <style>
+      .admin-shell {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      .admin-main {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem 1rem 3rem;
+      }
+      .admin-card {
+        width: 100%;
+        max-width: 460px;
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        border-top: 4px solid var(--navy);
+        padding: 1.75rem 1.5rem;
+      }
+      .admin-card--wide {
+        max-width: 720px;
+      }
+      .admin-card__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+      .admin-card__head h1 {
+        font-family: var(--display);
+        text-transform: uppercase;
+        color: var(--navy);
+        margin: 0.2rem 0 0;
+        font-size: 1.75rem;
+        line-height: 1.05;
+      }
+      .admin-lock-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        background: var(--bg);
+        color: var(--navy);
+        padding: 0.35rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      .pass-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .pass-wrap input {
+        padding-right: 3rem;
+      }
+      .pass-toggle {
+        position: absolute;
+        right: 0.6rem;
+        background: transparent;
+        border: 0;
+        color: var(--muted);
+        padding: 0.35rem;
+        display: grid;
+        place-items: center;
+      }
+      .req-box {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      .req-box dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 0.75rem;
+      }
+      .req-box dt {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .req-box dd {
+        margin: 0.15rem 0 0;
+        font-weight: 600;
+        color: var(--navy);
+      }
+      .admin-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+    </style>
+  </head>
+  <body class="admin-shell">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a href="/" class="brand" aria-label="Friboi - Voltar ao Portal">
+          <span class="brand__mark" aria-hidden="true">
+            <img src="images/friboi.svg" alt="Friboi" style="height: 36px; width: auto;" />
+          </span>
+          <span class="brand__text">
+            <strong>FRIBOI</strong>
+            <small>Área Administrativa</small>
+          </span>
+        </a>
+        <a href="/" class="btn btn--ghost btn--sm" style="color: #fff; border-color: #ffffff40">
+          Voltar ao Portal
+        </a>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- Login -->
+      <section class="admin-card" id="login-view" aria-labelledby="admin-login-title">
+        <div class="admin-card__head">
+          <div>
+            <span class="eyebrow eyebrow--dark">Acesso Restrito</span>
+            <h1 id="admin-login-title">Login Administrativo</h1>
+          </div>
+          <span class="admin-lock-badge" title="Protegido com PBKDF2-SHA256">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect>
+              <path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"></path>
+            </svg>
+            PBKDF2
+          </span>
+        </div>
+
+        <form id="admin-login-form" novalidate>
+          <div class="field">
+            <label for="admin-user">Operador</label>
+            <input
+              id="admin-user"
+              name="username"
+              type="email"
+              autocomplete="username"
+              placeholder="operador@dominio.com"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="admin-pass">Senha Mestra</label>
+            <div class="pass-wrap">
+              <input
+                id="admin-pass"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="••••••••••••"
+                required
+              />
+              <button
+                type="button"
+                class="pass-toggle"
+                id="toggle-pass"
+                aria-label="Mostrar ou ocultar senha"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  ></path>
+                  <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+
+          <button class="btn btn--navy btn--block btn--lg" type="submit" id="login-submit">
+            Autenticar
+          </button>
+          <p class="fineprint">
+            Autenticação local via Web Crypto (PBKDF2-SHA256, 210.000 iterações). Bloqueio progressivo após 3 tentativas inválidas.
+          </p>
+        </form>
+      </section>
+
+      <!-- Dashboard -->
+      <section class="admin-card admin-card--wide" id="dashboard-view" hidden aria-labelledby="admin-dash-title">
+        <div class="admin-card__head">
+          <div>
+            <span class="eyebrow eyebrow--dark">Sessão Ativa</span>
+            <h1 id="admin-dash-title">Painel de Credenciamento</h1>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="logout-btn">Sair</button>
+        </div>
+
+        <div id="request-container"></div>
+
+        <p class="fineprint" id="session-info" style="text-align: left; margin-top: 1rem"></p>
+      </section>
+    </main>
+
+    <script type="module" src="js/admin.js"></script>
+  </body>
+</html>
